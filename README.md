@@ -1,154 +1,155 @@
 # Student Portal Android Application
 
-![Android Build](https://img.shields.io/badge/Build-Passing-brightgreen?style=for-the-badge&logo=android)
-![Java Version](https://img.shields.io/badge/Language-Java_11-orange?style=for-the-badge&logo=java)
-![Min SDK](https://img.shields.io/badge/Min_SDK-24_(Android_7.0)-blue?style=for-the-badge&logo=android)
-![Target SDK](https://img.shields.io/badge/Target_SDK-35_(Android_15)-00C853?style=for-the-badge&logo=android)
-![UI Paradigm](https://img.shields.io/badge/UI-XML_&_Material_3-blueviolet?style=for-the-badge)
-
-A comprehensive, native Android Student Portal application developed as part of **Android Application Development** coursework. The project extends the base **Assignment 2** authentication and dashboard foundation by incorporating advanced **Assignment 3** navigation components, menus, tabbed layouts, and adapter-driven list views.
+A native Android application designed to provide students with a centralized mobile portal for academic management. Built using Java and XML layout resources, the application features a modern Material 3 blue-and-white design system, full Light and Dark mode (DayNight) support, persistent local authentication, session security, interactive navigation components, and adapter-driven list views.
 
 ---
 
 ## 📋 Table of Contents
-- [Project Description](#-project-description)
-- [Academic Project Information](#-academic-project-information)
-- [Technologies Used](#-technologies-used)
-- [Application Features](#-application-features)
-  - [Assignment 2 Features](#assignment-2-features)
-  - [Assignment 3 Features](#assignment-3-features)
-- [Demonstration Locations for Menus & Components](#-demonstration-locations-for-menus--components)
-- [Application Screenshots](#-application-screenshots)
-- [Project Structure](#-project-structure)
-- [Installation and Setup](#-installation-and-setup)
-- [How to Use](#-how-to-use)
-- [Learning Outcomes](#-learning-outcomes)
+
+- [Project Overview](#project-overview)
+- [Features](#features)
+  - [Authentication](#authentication)
+  - [Dashboard and Student Modules](#dashboard-and-student-modules)
+  - [Navigation and Menus](#navigation-and-menus)
+  - [Data Management](#data-management)
+- [Demonstration Locations for Menus and Navigation](#demonstration-locations-for-menus-and-navigation)
+- [Technologies Used](#technologies-used)
+- [Application Screenshots](#application-screenshots)
+- [Project Structure](#project-structure)
+- [Installation and Setup](#installation-and-setup)
+- [How to Use](#how-to-use)
+- [Developer Information](#developer-information)
+- [GitHub Repository Link](#github-repository-link)
 
 ---
 
-## 📖 Project Description
+## 📖 Project Overview
 
-The **Student Portal Android Application** serves as a centralized academic hub for students to manage courses, view schedules, monitor attendance, track assignment tasks, check academic results, and manage their profile.
+The **Student Portal Android Application** provides a comprehensive mobile interface for academic workflow management. Students can register accounts, securely log in, navigate feature modules through a card-based Dashboard, inspect course details, review pending and submitted assignments, check weekly class schedules, view academic results, and manage student profile information.
 
-Originally established in **Assignment 2** with local user authentication, persistent account storage (`SharedPreferences`), custom input validation, password recovery, and a card-based dashboard, the application was significantly extended in **Assignment 3** to integrate industry-standard Android UI components:
-* **Navigation Drawer** with user profile header and sliding side menu.
-* **Options Menu** in the Toolbar for high-level action overflow.
-* **Context Menu** on list items triggered via long press.
-* **Popup Menu** anchored to custom item overflow buttons.
-* **Tab Navigation** powered by `TabLayout` and `ViewPager2`.
-* **RecyclerView Data Display** with custom data models, repositories, and custom adapters.
+The application leverages native Android architectural patterns:
+* **Local Persistence**: `SharedPreferences` manages multi-user registration, authentication credentials, and password recovery overrides.
+* **Modern Navigation**: Integrates a sliding Navigation Drawer (`DrawerLayout` & `NavigationView`) and Tabbed Navigation (`TabLayout` & `ViewPager2`).
+* **Menu Systems**: Implements an Options Menu in the Toolbar, long-press Context Menus on list cards, and anchored 3-dot Popup Menus on individual item views.
+* **Adapter Architecture**: `RecyclerView` bound with custom data models, repositories (`ArrayList`), and custom adapter classes.
 
 ---
 
-## 🎓 Academic Project Information
+## 🚀 Features
 
-* **Course**: Android Application Development
-* **Project**: Student Portal Android Application
-* **Assignments Covered**: Assignment 2 & Assignment 3
-* **Platform**: Native Android (Java & XML)
+### Authentication
+
+* **Student Sign-In (`LoginActivity.java`)**
+  * Authenticates users against locally saved registration credentials or pre-configured demo account (`student@portal.edu` / `password123`).
+  * Supports automatic email pre-fill upon navigating from registration.
+* **Student Account Registration (`RegisterActivity.java`)**
+  * Registration form accepting Full Name, Email, Password, and Confirm Password.
+  * Persists account credentials locally in `SharedPreferences`.
+* **Input Validation**
+  * Enforces required empty-field checks, email regex format validation, duplicate account prevention, minimum password length (8 characters), and confirmation password matching.
+* **Password Recovery Flow (`ForgotPasswordActivity.java` & `ResetPasswordActivity.java`)**
+  * Accepts registered email identifiers, passes recovery context via Intent extras, allows new password entry, updates local storage, and rejects old passwords on future sign-in attempts.
+
+---
+
+### Dashboard and Student Modules
+
+* **Student Dashboard (`DashboardActivity.java` & `HomeFragment.java`)**
+  * Displays a personalized welcome banner with the student's display name and a 2-column by 3-row `GridLayout` housing 6 interactive feature cards.
+* **Student Profile (`ProfileActivity.java` & `ProfileFragment.java`)**
+  * Renders saved user profile details (Name, Email, Student ID, Department, Semester) loaded from `SharedPreferences`. Built with `ConstraintLayout`.
+* **Enrolled Courses (`CoursesFragment.java`)**
+  * Renders active course enrollment records using `RecyclerView` cards displaying Course ID, Course Name, Instructor, Credit Hours, Grade, and Schedule.
+* **Assignments (`AssignmentsFragment.java`)**
+  * Displays pending and submitted academic assignments with course codes, due dates, and status tags.
+* **Attendance Module**
+  * Provides an interactive summary of attendance percentages, status, and class counts via modal dialogs.
+* **Class Schedule & Timetable (`TimetableFragment.java`)**
+  * Renders weekly class schedules categorized by day and time slots.
+* **Academic Results & GPA Module**
+  * Displays current semester GPA, cumulative GPA, and academic honors status.
+
+---
+
+### Navigation and Menus
+
+* **Options Menu (`options_menu.xml`)**
+  * Located in the top Toolbar. Contains **Home**, **Profile**, **Settings** (Theme Toggle & Preferences), **About**, and **Logout** with event handling in Java.
+* **Context Menu**
+  * Triggered by long-pressing any course or assignment card view. Displays **View Details**, **Edit Item**, and **Delete Item**. Selecting **Delete** removes the item from the list and calls `notifyItemRemoved()`.
+* **Popup Menu (`item_popup_menu.xml`)**
+  * Anchored to a three-dot overflow icon button (`btnItemOverflow`) on each `CardView` item. Displays **View Details**, **Edit Item**, and **Delete Item**.
+* **Tab Navigation (`DashboardPagerAdapter.java` & `AcademicsPagerAdapter.java`)**
+  * Implemented using `TabLayout` + `ViewPager2` + `TabLayoutMediator`. Serves **Home**, **Courses**, and **Profile** on the main Dashboard, and **Courses**, **Assignments**, and **Schedule** on the Academics view.
+* **Navigation Drawer (`nav_header.xml` & `drawer_menu.xml`)**
+  * Sliding drawer (`DrawerLayout` & `NavigationView`) opened via top-left Toolbar hamburger icon.
+  * Header renders student avatar image, student display name, and email address.
+  * Navigation items: **Dashboard**, **Courses**, **Attendance**, **Assignments**, **Results**, **Timetable**, **Profile**, and **Logout** with active item state highlighting.
+
+---
+
+### Data Management
+
+* **Data Models**
+  * `Course.java`: Model with properties `courseId`, `courseName`, `instructorName`, `creditHours`, `grade`, and `schedule`.
+  * `Assignment.java`: Model with properties `title`, `courseCode`, `dueDate`, and `status`.
+* **Data Sources**
+  * `CourseData.java`: Repository class populating an `ArrayList<Course>` with course records.
+  * `StudentDataSource.java`: Central repository class providing course and assignment data lists.
+* **Adapters**
+  * `CourseAdapter.java`: Custom `RecyclerView.Adapter` binding `Course` data to `item_course.xml`.
+  * `AssignmentAdapter.java`: Custom `RecyclerView.Adapter` binding `Assignment` data to `item_assignment.xml`.
+  * `DashboardPagerAdapter.java` & `AcademicsPagerAdapter.java`: `FragmentStateAdapter` implementations serving tabbed view pager fragments.
+* **Data Display**
+  * Renders list data inside elevated `CardView` items (`item_course.xml` and `item_assignment.xml`) using `RecyclerView`.
+
+---
+
+## 📌 Demonstration Locations for Menus and Navigation
+
+| Feature | Location / Screen | How to Access & Trigger |
+| :--- | :--- | :--- |
+| **Options Menu** | Top Toolbar on `DashboardActivity`, `AcademicsActivity`, and `ProfileActivity` | Click the three-dot overflow icon in the top right of the Toolbar. |
+| **Context Menu** | `RecyclerView` items in the **Courses** or **Assignments** tabs | **Long-press** any course or assignment item card in the list. |
+| **Popup Menu** | `RecyclerView` items in the **Courses** or **Assignments** tabs | **Click the three-dot overflow icon** (`btnItemOverflow`) on the right side of any card item. |
+| **Tab Navigation** | Main Dashboard & Academics screens | Tap tab titles (**Home**, **Courses**, **Profile**) or swipe horizontally. |
+| **Navigation Drawer** | Main Dashboard screen | Tap the **hamburger icon** in the top-left Toolbar or swipe from the left screen edge. |
 
 ---
 
 ## 🛠️ Technologies Used
 
-* **Language**: Java (Java 11)
-* **User Interface**: Android XML Layouts & Material 3 Design System
-* **Development Environment**: Android Studio
-* **Target Platform**: Android SDK (Min SDK API 24, Target SDK API 35)
-* **UI & Navigation Components**:
-  * `DrawerLayout` & `NavigationView` (Navigation Drawer)
-  * `TabLayout` & `ViewPager2` (Tabbed Navigation with `TabLayoutMediator`)
-  * `RecyclerView` & `CardView` (Custom List Display)
-  * `MaterialToolbar` & `ActionBarDrawerToggle`
-  * `OptionsMenu`, `ContextMenu`, and `PopupMenu`
-  * `NestedScrollView` & `ScrollView`
-* **Data Sources & Local Storage**:
-  * `ArrayList<Course>` and `ArrayList<Assignment>` Data Sources
-  * `SharedPreferences` (`StudentPortalPrefs`) for persistent user account storage and password updates
-
----
-
-## 🚀 Application Features
-
-### Assignment 2 Features
-
-1. **Splash Screen**
-   * Splash branding screen with logo, app title, tagline, and a 2-second automated transition delay (`SplashActivity.java`).
-2. **Student Login**
-   * Account sign-in supporting pre-configured demo credentials (`student@portal.edu` / `password123`) or newly registered accounts.
-3. **Student Registration**
-   * Form accepting Full Name, Email, Password, and Confirm Password with persistent storage in `SharedPreferences`.
-4. **Comprehensive Input Validation**
-   * Empty-field validation, whitespace checks, email regex format validation, duplicate account prevention, minimum password length (8 characters), and confirmation matching.
-5. **Forgot Password & Password Reset**
-   * Account recovery flow where students enter their email, receive a simulated reset key, update their password, and verify that old passwords are rejected upon login.
-6. **Student Dashboard**
-   * Home screen featuring a personalized welcome banner and a 6-card responsive `GridLayout` (Courses, Attendance, Assignments, Results, Timetable, Profile).
-7. **Student Profile**
-   * Profile view rendering user details loaded from local persistent storage (Name, Email, Student ID, Department, Semester) with `ConstraintLayout`.
-8. **Session Management & Logout**
-   * Validates `USER_EMAIL` session extras on protected screens; logout terminates session state and clears activity backstack (`FLAG_ACTIVITY_CLEAR_TASK`).
-9. **Material 3 DayNight Support**
-   * Light and Dark mode theme configurations with dynamic color attribute references (`?attr/colorSurface`, `?attr/colorPrimary`).
-
-### Assignment 3 Features
-
-1. **Custom Data Models**
-   * `Course.java`: Model containing Course ID, Course Name, Instructor Name, Credit Hours, Grade, and Schedule.
-   * `Assignment.java`: Model containing Assignment Title, Course Code, Due Date, and Status.
-2. **Data Source Integration**
-   * `CourseData.java`: Data repository populating an `ArrayList<Course>` with sample academic course objects.
-   * `StudentDataSource.java`: Repository class providing structured course and assignment data lists.
-3. **RecyclerView & CardView Display**
-   * Custom `RecyclerView` implementation rendering items wrapped inside elevated `CardView` designs (`item_course.xml` and `item_assignment.xml`).
-4. **Custom Adapters**
-   * `CourseAdapter.java`: Extends `RecyclerView.Adapter` to bind `Course` data to custom item card views.
-   * `AssignmentAdapter.java`: Extends `RecyclerView.Adapter` to bind `Assignment` data to custom item card views.
-5. **Options Menu**
-   * Toolbar overflow menu (`options_menu.xml`) containing **Home**, **Profile**, **Settings**, **About**, and **Logout** with selection handling in Java.
-6. **Context Menu**
-   * Registered on `RecyclerView` list item views. Long-pressing any course or assignment card displays a Context Menu with **View Details**, **Edit Item**, and **Delete Item**. Selecting **Delete** removes the item and updates `RecyclerView` dynamically (`notifyItemRemoved`).
-7. **Popup Menu**
-   * Anchored to a three-dot overflow icon button (`btnItemOverflow`) on each card item. Clicking it opens a `PopupMenu` (`item_popup_menu.xml`) with **View Details**, **Edit Item**, and **Delete Item** actions.
-8. **Tab Navigation**
-   * `TabLayout` + `ViewPager2` integration on `DashboardActivity` (**Home**, **Courses**, **Profile**) and `AcademicsActivity` (**Courses**, **Assignments**, **Schedule**).
-9. **Navigation Drawer**
-   * Sliding side menu (`DrawerLayout` & `NavigationView`) with hamburger toggle on the Toolbar.
-   * Drawer header (`nav_header.xml`) renders student avatar image, student name, and email address.
-   * Nav items: **Dashboard**, **Courses**, **Attendance**, **Assignments**, **Results**, **Timetable**, **Profile**, and **Logout** with active state highlighting.
-10. **Item Click & Swipe Handling**
-    * Handles regular card clicks, tab selection gestures, overflow menu clicks, and long-press context actions across all modules.
-
----
-
-## 🎯 Demonstration Locations for Menus & Components
-
-| Component / Feature | Screen / Activity | Interaction Method |
-| :--- | :--- | :--- |
-| **Options Menu** | `DashboardActivity`, `AcademicsActivity`, `ProfileActivity` | Click the three-dot overflow icon in the top right of the Toolbar. |
-| **Context Menu** | `CoursesFragment` / `AssignmentsFragment` | **Long-press** any course or assignment item card in the list. |
-| **Popup Menu** | `CoursesFragment` / `AssignmentsFragment` | **Click the 3-dot overflow icon** (`btnItemOverflow`) on the right side of any item card. |
-| **Tab Navigation** | `DashboardActivity` & `AcademicsActivity` | Tap the tab headers (**Home**, **Courses**, **Profile**) or swipe horizontally across pages. |
-| **Navigation Drawer** | `DashboardActivity` | Tap the **hamburger icon** in the top left of the Toolbar or swipe from the left edge. |
+* **Programming Language**: Java (Java 11)
+* **UI Markup**: Android XML Layouts & Material 3 Design System
+* **Android SDK**: Min SDK API 24 (Android 7.0), Target SDK API 37 (Android 15)
+* **Build System**: Gradle (`com.android.application` version `9.4.1`)
+* **Libraries & Dependencies**:
+  * `com.google.android.material:material:1.14.0` (Material Toolbar, Navigation View, TabLayout, CardView)
+  * `androidx.appcompat:appcompat:1.8.0` (AppCompat Components, DayNight Themes, PopupMenu)
+  * `androidx.constraintlayout:constraintlayout:2.2.2` (ConstraintLayout UI Positioning)
+  * `androidx.viewpager2:viewpager2` (ViewPager2 Tab Paging)
+  * `androidx.recyclerview:recyclerview` (RecyclerView List Rendering)
+  * `androidx.drawerlayout:drawerlayout` (DrawerLayout Navigation Drawer)
+  * `androidx.activity:activity-ktx:1.13.0` (Activity Extensions & EdgeToEdge Support)
 
 ---
 
 ## 📸 Application Screenshots
 
 > [!NOTE]
-> Below are screenshot placeholders demonstrating key application screens and navigation components. Add your image files to the `docs/screenshots/` folder to display actual app captures.
+> Screenshot placeholders below correspond to verified application screens. Replace placeholder links with actual screen capture images stored in your repository documentation directory (e.g., `docs/screenshots/`).
 
 | Splash Screen | Login Screen | Registration Screen |
 | :---: | :---: | :---: |
-| ![Splash Screen](docs/screenshots/splash.png) | ![Login Screen](docs/screenshots/login.png) | ![Registration Screen](docs/screenshots/register.png) |
+| <!-- Placeholder: docs/screenshots/splash.png --> `[Splash Screen Image]` | <!-- Placeholder: docs/screenshots/login.png --> `[Login Screen Image]` | <!-- Placeholder: docs/screenshots/register.png --> `[Registration Screen Image]` |
 
 | Dashboard Screen | Navigation Drawer | Options Menu |
 | :---: | :---: | :---: |
-| ![Dashboard Screen](docs/screenshots/dashboard.png) | ![Navigation Drawer](docs/screenshots/navigation_drawer.png) | ![Options Menu](docs/screenshots/options_menu.png) |
+| <!-- Placeholder: docs/screenshots/dashboard.png --> `[Dashboard Screen Image]` | <!-- Placeholder: docs/screenshots/navigation_drawer.png --> `[Navigation Drawer Image]` | <!-- Placeholder: docs/screenshots/options_menu.png --> `[Options Menu Image]` |
 
-| Tab Navigation (Courses) | Context Menu (Long-Press) | Popup Menu (Three-Dot) |
+| Tab Navigation (Courses) | Context Menu (Long-Press) | Popup Menu (Three-Dot Button) |
 | :---: | :---: | :---: |
-| ![Tab Navigation](docs/screenshots/tab_navigation.png) | ![Context Menu](docs/screenshots/context_menu.png) | ![Popup Menu](docs/screenshots/popup_menu.png) |
+| <!-- Placeholder: docs/screenshots/tab_navigation.png --> `[Tab Navigation Image]` | <!-- Placeholder: docs/screenshots/context_menu.png --> `[Context Menu Image]` | <!-- Placeholder: docs/screenshots/popup_menu.png --> `[Popup Menu Image]` |
 
 ---
 
@@ -230,29 +231,29 @@ StudentPortal/
 ## 💻 Installation and Setup
 
 ### Prerequisites
-* **Android Studio**: Jellyfish (2023.3.1) or newer recommended.
-* **JDK**: Java Development Kit 11.
-* **Android SDK**: API level 35 installed via SDK Manager.
-* **Device / Emulator**: Android 7.0 (API 24) or higher.
+* **Android Studio**: Jellyfish (2023.3.1) or newer.
+* **Java Development Kit (JDK)**: JDK 11.
+* **Android SDK**: API level 37 installed via Android Studio SDK Manager.
+* **Device / Emulator**: Android 7.0 (API level 24) or higher.
 
 ### Step-by-Step Setup
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/your-username/student-portal-android.git
-   cd student-portal-android
+   git clone https://github.com/ali-haider115/Student-Portal-Android-App.git
+   cd Student-Portal-Android-App
    ```
 
 2. **Open in Android Studio**:
-   * Launch Android Studio.
-   * Select **Open** and choose the `StudentPortal` root folder.
+   * Open Android Studio.
+   * Select **Open** and choose the root directory of the cloned project.
 
 3. **Gradle Sync**:
-   * Allow Android Studio to complete Gradle sync and dependency resolution automatically.
+   * Allow Android Studio to automatically download required dependencies and synchronize Gradle project files.
 
-4. **Run Application**:
-   * Connect an Android device via USB debugging or start an Android Virtual Device (AVD).
-   * Click the **Run** button (`Shift + F10`) or execute:
+4. **Run the Application**:
+   * Connect an Android physical device via USB debugging or launch an Android Virtual Device (AVD).
+   * Click **Run** (`Shift + F10`) or execute the build command in terminal:
      ```bash
      ./gradlew :app:assembleDebug
      ```
@@ -261,32 +262,34 @@ StudentPortal/
 
 ## 📖 How to Use
 
-1. **Launch App**: Open the app to view the Splash Screen branding.
-2. **Account Sign-In**:
-   * Use pre-configured demo credentials:
+1. **App Launch**: Open the application to view the Splash Screen branding.
+2. **User Authentication**:
+   * Log in with pre-configured demo credentials:
      * **Email**: `student@portal.edu`
      * **Password**: `password123`
-   * Or click **Register** to create a new local account.
-3. **Password Recovery**: Tap **Forgot Password?** to initiate simulated account recovery and reset passwords.
+   * Or tap **Register** to create a new student account locally.
+3. **Password Recovery**: Tap **Forgot Password?** to launch simulated account recovery and reset passwords.
 4. **Dashboard Navigation**:
-   * Swipe horizontally or tap tabs (**Home**, **Courses**, **Profile**) on the Dashboard.
-   * Tap any of the 6 feature cards (**Courses**, **Attendance**, **Assignments**, **Results**, **Timetable**, **Profile**).
-5. **Navigation Drawer**: Tap the hamburger icon in the top left to open the side menu and jump to any module.
-6. **Options Menu**: Tap the three-dot icon in the top right Toolbar to access **Home**, **Profile**, **Settings**, **About**, or **Logout**.
-7. **Interactive List Options**:
+   * Use the **Tab Navigation bar** (**Home**, **Courses**, **Profile**) or swipe horizontally.
+   * Tap any of the 6 Dashboard cards (**Courses**, **Attendance**, **Assignments**, **Results**, **Timetable**, **Profile**) to open details or switch tabs.
+5. **Navigation Drawer**: Tap the **hamburger icon** in the top left to expand the side menu and jump to any module.
+6. **Options Menu**: Tap the **three-dot overflow icon** in the top right Toolbar to access **Home**, **Profile**, **Settings**, **About**, or **Logout**.
+7. **Interactive List Cards (RecyclerView)**:
    * Go to the **Courses** or **Assignments** section.
-   * **Click the 3-dot item button** to test Popup Menu actions (View, Edit, Delete).
-   * **Long-press any card item** to test Context Menu actions.
-8. **Logout**: Tap **Logout** from the header, Options Menu, Navigation Drawer, or Profile screen to safely end session.
+   * **Click the 3-dot button** on an item card to trigger the **Popup Menu** (View Details, Edit, Delete).
+   * **Long-press an item card** to trigger the **Context Menu** (View Details, Edit, Delete).
+   * Selecting **Delete** removes the item card from the list instantly.
+8. **Logout**: Tap **Logout** from the Toolbar Options Menu, Navigation Drawer, Profile screen, or Home banner to safely end the session.
 
 ---
 
-## 💡 Learning Outcomes
+## 👤 Developer Information
 
-This project demonstrates core Android software engineering concepts:
-* **UI Architecture**: Mastered `LinearLayout`, `ConstraintLayout`, and `GridLayout` paradigms.
-* **Navigation Components**: Implemented `DrawerLayout`, `NavigationView`, `TabLayout`, and `ViewPager2`.
-* **Menu Paradigms**: Implemented and differentiated Options Menus, Context Menus, and Popup Menus.
-* **List Processing**: Implemented custom models, repositories (`ArrayList`), and custom `RecyclerView.Adapter` classes.
-* **Local Data Persistence**: Utilized `SharedPreferences` for multi-user registration and credential authentication.
-* **Lifecycle & Inset Management**: Handled edge-to-edge window insets (`ViewCompat.setOnApplyWindowInsetsListener`), IME resize, and activity backstack security.
+* **Repository Maintainer**: Ali Haider
+* **GitHub Profile**: [@ali-haider115](https://github.com/ali-haider115)
+
+---
+
+## 🔗 GitHub Repository Link
+
+* **Project Repository**: [https://github.com/ali-haider115/Student-Portal-Android-App.git](https://github.com/ali-haider115/Student-Portal-Android-App.git)
