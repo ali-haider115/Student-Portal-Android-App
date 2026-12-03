@@ -14,7 +14,6 @@ A native Android application designed to provide students with a centralized mob
   - [Data Management](#data-management)
 - [Demonstration Locations for Menus and Navigation](#demonstration-locations-for-menus-and-navigation)
 - [Technologies Used](#technologies-used)
-- [Application Screenshots](#application-screenshots)
 - [Project Structure](#project-structure)
 - [Installation and Setup](#installation-and-setup)
 - [How to Use](#how-to-use)
@@ -131,25 +130,6 @@ The application leverages native Android architectural patterns:
   * `androidx.recyclerview:recyclerview` (RecyclerView List Rendering)
   * `androidx.drawerlayout:drawerlayout` (DrawerLayout Navigation Drawer)
   * `androidx.activity:activity-ktx:1.13.0` (Activity Extensions & EdgeToEdge Support)
-
----
-
-## 📸 Application Screenshots
-
-> [!NOTE]
-> Screenshot placeholders below correspond to verified application screens. Replace placeholder links with actual screen capture images stored in your repository documentation directory (e.g., `docs/screenshots/`).
-
-| Splash Screen | Login Screen | Registration Screen |
-| :---: | :---: | :---: |
-| <!-- Placeholder: docs/screenshots/splash.png --> `[Splash Screen Image]` | <!-- Placeholder: docs/screenshots/login.png --> `[Login Screen Image]` | <!-- Placeholder: docs/screenshots/register.png --> `[Registration Screen Image]` |
-
-| Dashboard Screen | Navigation Drawer | Options Menu |
-| :---: | :---: | :---: |
-| <!-- Placeholder: docs/screenshots/dashboard.png --> `[Dashboard Screen Image]` | <!-- Placeholder: docs/screenshots/navigation_drawer.png --> `[Navigation Drawer Image]` | <!-- Placeholder: docs/screenshots/options_menu.png --> `[Options Menu Image]` |
-
-| Tab Navigation (Courses) | Context Menu (Long-Press) | Popup Menu (Three-Dot Button) |
-| :---: | :---: | :---: |
-| <!-- Placeholder: docs/screenshots/tab_navigation.png --> `[Tab Navigation Image]` | <!-- Placeholder: docs/screenshots/context_menu.png --> `[Context Menu Image]` | <!-- Placeholder: docs/screenshots/popup_menu.png --> `[Popup Menu Image]` |
 
 ---
 
